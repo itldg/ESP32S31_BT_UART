@@ -1,0 +1,35 @@
+# ---------- ESP-IDF 构建产物 ----------
+build/
+*.o
+*.bin
+*.elf
+*.map
+
+# ---------- ESP-IDF 生成的工程配置（由 sdkconfig.defaults + idf.py set-target 重建） ----------
+sdkconfig
+sdkconfig.old
+
+# ---------- 组件管理器 ----------
+managed_components/
+
+# ---------- 主机测试产物（components/ldg_bt/test，见 README） ----------
+test_at
+test_at.exe
+test_config
+test_config.exe
+
+# ---------- VS Code / IDE（由 ESP-IDF 插件生成，含本机路径和串口号） ----------
+.vscode/
+
+# ---------- 系统 / 编辑器杂项 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+*.bak
+*.tmp
+*.log
+__pycache__/
+*.pyc
+.cache/

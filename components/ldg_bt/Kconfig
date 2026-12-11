@@ -1,0 +1,49 @@
+menu "LDG SPP + BLE UART"
+
+    config LDG_BT_UART_TX_GPIO
+        int "UART1 TX GPIO"
+        default 21
+        help
+            UART1 发送引脚, 与对端设备的 RX 相连。
+            ESP32-S31 板子默认 GPIO21。
+
+    config LDG_BT_UART_RX_GPIO
+        int "UART1 RX GPIO"
+        default 20
+        help
+            UART1 接收引脚, 与对端设备的 TX 相连。
+            ESP32-S31 板子默认 GPIO20。
+
+    config LDG_BT_DEFAULT_SPP_NAME
+        string "Default SPP (classic) device name"
+        default "LDG_SPP"
+        help
+            经典蓝牙 (SPP) 设备名, 2-18 字节, 可用 AT+NAME 修改。
+
+    config LDG_BT_DEFAULT_BLE_NAME
+        string "Default BLE advertising name"
+        default "LDG_BLE"
+        help
+            BLE 广播名, 1-18 字节, 可用 AT+NAMB 修改。
+
+    config LDG_BT_AT_KEY_GPIO
+        int "AT mode button GPIO (-1 to disable)"
+        default 61
+        help
+            BOOT 按键引脚, 低电平表示按下。
+            未连接时串口/BLE/SPP 收到的数据一律按 AT 指令解析;
+            已连接时默认全部透传, 但按住这个键(低电平)期间收到的数据
+            又按 AT 指令处理 —— 这样连接后仍能发 AT+DISC 断开。
+            这块板子的 BOOT 键是 GPIO61。填 -1 关闭该功能。
+
+    config LDG_BT_BLE_RANDOM_ADDR
+        bool "Use a separate static random BLE address"
+        default y
+        help
+            开启时 BLE 使用由蓝牙 MAC 派生的静态随机地址, 手机/电脑会把 BLE 和
+            经典蓝牙显示成两台独立设备(各自带自己的名字)。
+            关闭时 BLE 与经典蓝牙共用同一个地址, 部分手机的“蓝牙设置”里只会
+            显示一个条目(通常是经典蓝牙名), 需要用 BLE 调试 App 才能看到 BLE。
+            AT+LADDR 始终返回经典蓝牙地址。
+
+endmenu

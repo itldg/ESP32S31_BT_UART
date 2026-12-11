@@ -1,0 +1,7 @@
+# ESP32-S31 双模蓝牙固件分区表 (16 MB flash)
+# 双模蓝牙 + Bluedroid 固件约 1.6 MB; 16 MB flash 给 app 留 4 MB,
+# 其余空间留空, 后续可加 OTA / SPIFFS 存储。
+# Name,   Type, SubType, Offset,   Size,     Flags
+nvs,      data, nvs,     0x9000,   0x6000,
+phy_init, data, phy,     0xf000,   0x1000,
+factory,  app,  factory, 0x10000,  0x400000,
